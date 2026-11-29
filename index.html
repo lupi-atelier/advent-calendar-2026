@@ -323,7 +323,12 @@ modalContent.style.backgroundRepeat = "no-repeat";
      extra.style.textAlign = "";
      extra.style.lineHeight = "";
      extra.style.borderRadius = "";
-
+    
+// 2日目〜8日目：自己紹介ページの見出し上部の余白をなくす
+if (day >= 2 && day <= 8) {
+    extra.style.paddingTop = "0";
+}
+    
      // 未来の日付はロックする
      const today = new Date();
      today.setHours(0, 0, 0, 0);
