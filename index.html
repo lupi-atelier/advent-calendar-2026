@@ -310,8 +310,11 @@ function openModal(day) {
      const modalContent = document.querySelector(".modal-content");
     
      // 前の表示設定をリセット
-    modalContent.style.background =
-    "url('./modal_winter_bg.png') center center / cover no-repeat";
+    modalContent.style.backgroundColor = "#fff";
+modalContent.style.backgroundImage = "url('./modal_winter_bg.png')";
+modalContent.style.backgroundPosition = "center center";
+modalContent.style.backgroundSize = "cover";
+modalContent.style.backgroundRepeat = "no-repeat";
      image.style.maxWidth = "";
      image.style.maxHeight = "";
      extra.style.background = "";
@@ -357,8 +360,7 @@ if (!previewAllDays && targetDate > today) {
      }
 
 if (day === 1) {
-modalContent.style.background =
-    "url('./modal_winter_special_bg.png') center center / cover no-repeat";
+modalContent.style.backgroundImage = "url('./modal_winter_special_bg.png')";
     image.src = "./images/day01_main_welcome.png";
     image.alt = "冬景色の中で読者を迎えるルピとちゃちゃ丸";
     image.style.display = "block";
