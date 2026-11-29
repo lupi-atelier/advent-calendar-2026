@@ -282,8 +282,113 @@ function openModal(day) {
      const catchphrase = document.getElementById("modal-catchphrase");
      const text = document.getElementById("modal-text");
      const extra = document.getElementById("modal-extra");
+    
+     // 前の日の表示設定をリセット
+     image.style.maxWidth = "";
+     image.style.maxHeight = "";
+     extra.style.background = "";
+     extra.style.padding = "";
+     extra.style.marginTop = "";
 
-     if (day === 2) {
+if (day === 1) {
+    image.src = "./images/day01_main_welcome.png";
+    image.alt = "冬景色の中で読者を迎えるルピとちゃちゃ丸";
+    image.style.display = "block";
+    image.style.maxWidth = "560px";
+    image.style.maxHeight = "none";
+
+    title.textContent = "はじめまして。ルピです。";
+    catchphrase.textContent = "";
+    text.textContent = "";
+
+    extra.style.background = "transparent";
+    extra.style.padding = "0";
+    extra.style.marginTop = "0";
+
+    extra.innerHTML = `
+      <div style="color:#777b9d; font-size:14px; line-height:1.7; text-align:left;">
+
+        <p style="margin:0 0 12px;">
+          今日から始まるアドベントカレンダー。<br>
+          まずは、ご挨拶から始めさせていただきます。
+        </p>
+
+        <p style="margin:0 0 12px;">
+          11月半ば、noteのフォロワーさんのコメントをきっかけに、アドベントカレンダーという存在を知りました。
+        </p>
+
+        <p style="margin:0 0 12px;">
+          ちょうどその頃、ChatGPTと一緒にキャラクターたちを作っていたこともあり、興味本位で「アドベントカレンダーを作ってみよう！」と思ったのが始まりです。
+        </p>
+
+        <p style="margin:0 0 12px;">
+          せっかくなら、ChatGPTで作成したキャラクターたちを登場させよう。<br>
+          そして、クリスマスまでのカレンダーではなく、12月の1か月間、毎日楽しめるものにしよう。
+        </p>
+
+        <p style="margin:0 0 16px;">
+          そんな発想から、今回のアドベントカレンダーが生まれました。
+        </p>
+
+        <p style="font-weight:bold; margin:0 0 6px;">
+          今回お届けするのは、こんな内容です。
+        </p>
+
+        <ul style="padding-left:22px; margin:0 0 16px;">
+          <li>ルピとちゃちゃ丸から始まる、小さな物語</li>
+          <li>ChatGPTと一緒に生み出したキャラクター、ルシア、ちびルシア、ノワール、ルード、テオたちの個性や日常</li>
+          <li>31日間、毎日少しずつ届く贈り物</li>
+          <li>そして、読者のみなさんが扉を開ける楽しみ</li>
+        </ul>
+
+        <p style="margin:0 0 12px;">
+          限られた時間の中で制作を進めることになり、自分の時間をたくさん使って取り組んできました。
+        </p>
+
+        <p style="margin:0 0 12px;">
+          正直なところ、睡眠不足になったり、修正が思うように進まなかったり……。何度も立ち止まり、もうやめようかと思ったこともあります。
+        </p>
+
+        <p style="margin:0 0 16px;">
+          それでも、こうしてみなさんにお披露目できるところまでたどり着けたことを、本当に嬉しく思っています。
+        </p>
+
+        <p style="margin:0 0 10px;">
+          さて、私のアドベントカレンダーには、ひとつだけ注意点があります。
+        </p>
+
+        <p style="font-weight:bold; text-align:center; margin:0 0 12px;">
+          それは、<strong>クリスマス一色のカレンダーではない</strong>ということ。
+        </p>
+
+        <p style="margin:0 0 12px;">
+          12月という1か月を、1日1日の扉に詰め込んだ、キャラクターと物語を中心にしたアドベントカレンダーです。
+        </p>
+
+        <p style="margin:0 0 12px;">
+          日常のひとコマや冬のイベントなど、マイファミリーの物語が続いていきます。
+        </p>
+
+        <p style="margin:0 0 16px;">
+          ぜひ、アルバムの中に入り込んだような気持ちで、ひとつずつ扉を開けていただけたら嬉しいです。
+        </p>
+
+        <p style="margin:0 0 12px;">
+          さて、明日はどんな出来事が待っているのでしょうね。
+        </p>
+
+        <p style="margin:0;">
+          それでは、明日もここでお待ちしています。
+        </p>
+
+        <p style="font-weight:bold; text-align:right; margin:14px 0 0;">
+          ルピ
+        </p>
+
+      </div>
+    `;
+
+    } else if (day === 2) {
        image.src = "./rupi.png";
        image.alt = "ルピ";
        image.style.display = "block";
