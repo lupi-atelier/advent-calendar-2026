@@ -205,6 +205,17 @@ footer {
     cursor: pointer;
 }
 
+.modal-door {
+    width: 150px !important;
+    height: 150px !important;
+}
+
+@media (max-width: 600px) {
+    .modal-door {
+        width: 120px !important;
+        height: 120px !important;
+    }
+
 @media (max-width: 480px) {
      .calendar {
          gap: 8px;
@@ -263,9 +274,10 @@ footer {
      
 <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:15px;">
 
-    <img src="./door.png"
-         alt="雪の青い扉"
-         style="width:150px !important; height:150px !important; max-width:150px !important; max-height:150px !important; object-fit:contain; display:block; margin:0; border-radius:0; flex:0 0 150px;">
+    <img class="modal-door"
+     src="./door.png"
+     alt="雪の青い扉"
+     style="object-fit:contain; display:block; margin:0; border-radius:0;">
 
     <button class="close"
             onclick="closeModal()"
