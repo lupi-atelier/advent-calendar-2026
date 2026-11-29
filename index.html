@@ -307,13 +307,50 @@ function openModal(day) {
      const catchphrase = document.getElementById("modal-catchphrase");
      const text = document.getElementById("modal-text");
      const extra = document.getElementById("modal-extra");
-    
-     // 前の日の表示設定をリセット
+         
+     // 前の表示設定をリセット
      image.style.maxWidth = "";
      image.style.maxHeight = "";
      extra.style.background = "";
      extra.style.padding = "";
      extra.style.marginTop = "";
+     extra.style.textAlign = "";
+     extra.style.lineHeight = "";
+     extra.style.borderRadius = "";
+
+     // 未来の日付はロックする
+     const today = new Date();
+     today.setHours(0, 0, 0, 0);
+
+     const targetDate = new Date(2026, 11, day);
+
+     if (targetDate > today) {
+         image.style.display = "none";
+         image.src = "";
+
+         title.textContent = `12月${day}日`;
+         catchphrase.textContent = "";
+         text.textContent = "";
+
+         extra.style.background = "#f5f2fb";
+         extra.style.padding = "24px 18px";
+         extra.style.marginTop = "10px";
+         extra.style.textAlign = "center";
+         extra.style.lineHeight = "1.9";
+         extra.style.borderRadius = "18px";
+
+         extra.innerHTML = `
+           <p style="font-size:16px; font-weight:bold; margin:0 0 14px;">
+             この扉の向こうには、どんな物語が待っているかな？
+           </p>
+           <p style="font-size:14px; margin:0;">
+             12月${day}日になったら、また会いに来てね♪
+           </p>
+         `;
+
+         document.getElementById("modal").classList.add("show");
+         return;
+     }
 
 if (day === 1) {
     image.src = "./images/day01_main_welcome.png";
