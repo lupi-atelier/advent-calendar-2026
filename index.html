@@ -422,7 +422,7 @@ if (day >= 2 && day <= 8) {
 
 const targetDate = new Date(2026, 11, day);
 
-const previewAllDays = true; // テスト環境用
+const previewAllDays = false; // 本番公開用：未来日をロック
 if (!previewAllDays && targetDate > today) {
     
          image.style.display = "none";
