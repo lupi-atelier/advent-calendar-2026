@@ -108,20 +108,20 @@ box-sizing: border-box;
 }
 
 .door .door-number {
-     display: block !important;
-     position: absolute;
-     top: 38%;
-     left: 8px;
-     right: -8px;
-     width: auto;
-     transform: none;
-     text-align: center;
-     font-size: 28px;
-     font-weight: bold;
-     color: #fff;
-     line-height: 1;
-     text-shadow: 0 2px 5px #172b65;
-     z-index: 2;
+    display: block !important;
+    position: absolute;
+    top: 38%;
+    left: 8px;
+    right: -8px;
+    width: auto;
+    transform: none;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1;
+    text-shadow: 0 2px 5px #172b65;
+    z-index: 2;
 }
 
 .door.special {
@@ -221,12 +221,40 @@ footer {
     width: 150px !important;
     height: 150px !important;
 }
+    
+.modal-door-wrap {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+}
 
+#modal-door-number {
+    position: absolute;
+    top: 45%;
+    left: 53%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 0 2px 5px #172b65;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (max-width: 600px) {
+    .modal-door-wrap {
+        width: 100px;
+        height: 100px;
+    }
+}
 @media (max-width: 600px) {
     .modal-door {
         width: 100px !important;
         height: 100px !important;
     }
+}
 
 @media (max-width: 480px) {
      .calendar {
@@ -248,7 +276,40 @@ footer {
      transform: translateX(3px) !important;
      }
 }
+    
+/* 9日以降の冒頭タイトル共通設定 */
+#modal-extra .calendar-intro-title {
+    text-align: center !important;
+    color: #777b9d !important;
+    font-size: 21px !important;
+    font-weight: bold !important;
+    line-height: 1.5 !important;
+}
 
+#modal-extra .calendar-title-decoration {
+    display: inline;
+}
+
+/* スマホ表示の調整 */
+@media (max-width: 600px) {
+    /* MY FAMILY / Episode 表記：PC・スマホ共通で読みやすい大きさ */
+    #modal-extra .family-episode-label {
+        font-size: 18px !important;
+        letter-spacing: 1px !important;
+        line-height: 1.5 !important;
+        white-space: normal !important;
+    }
+
+    /* タイトルの左右の飾り線だけを非表示。文字サイズは21pxのまま */
+    #modal-extra .calendar-title-decoration {
+        display: none !important;
+    }
+
+    /* モーダル下部の扉の日付 */
+    #modal-door-number {
+        font-size: 13px !important;
+    }
+}
 </style>
 </head>
 <body>
@@ -282,14 +343,16 @@ footer {
      <p id="modal-text"></p>
 
      <div id="modal-extra"></div>
-
      
 <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:15px;">
 
-    <img class="modal-door"
-     src="./door.png"
-     alt="雪の青い扉"
-     style="object-fit:contain; display:block; margin:0; border-radius:0;">
+ <div class="modal-door-wrap">
+  <img class="modal-door"
+       src="./door.png"
+       alt="雪の青い扉">
+
+  <span id="modal-door-number"></span>
+ </div>
 
     <button class="close"
             onclick="closeModal()"
@@ -320,6 +383,7 @@ function openModal(day) {
      const text = document.getElementById("modal-text");
      const extra = document.getElementById("modal-extra");
      const modalContent = document.querySelector(".modal-content");
+     document.getElementById("modal-door-number").textContent = day;
     
      // 前の表示設定をリセット
     modalContent.style.backgroundColor = "#fff";
@@ -347,8 +411,9 @@ if (day >= 2 && day <= 8) {
 
 const targetDate = new Date(2026, 11, day);
 
-const previewAllDays = false; // 本番公開用
+const previewAllDays = true; // テスト環境用
 if (!previewAllDays && targetDate > today) {
+    
          image.style.display = "none";
          image.src = "";
 
@@ -812,20 +877,15 @@ extra.innerHTML = `
   </p>
 
   <div style="text-align:center !important; color:#777b9d;">
-    <h3 style="font-size:21px; margin:0 0 12px; text-align:center !important;">
-      ここからは、マイファミリーの日常
-    </h3>
-
     <p style="color:#9992b5; font-size:13px; margin:0 0 16px !important; text-align:center !important;">
       ─── いつもの場所で、いつもの仲間と ───
     </p>
 
-    <div style="font-size:15px; line-height:1.5; text-align:center !important;">
-      <div style="margin:0; padding:0;">いつもの場所で、いつもの仲間と。</div>
-      <div style="margin:0; padding:0;">何か特別なことがなくても、一緒に過ごす時間は楽しい。</div>
-      <div style="margin:0; padding:0;">それぞれの好きなことを楽しんだり、仲間とくつろいだり。</div>
-      <div style="margin:0; padding:0;">マイファミリーの何気ない日常を、ちょっと覗いてみよう。</div>
-    </div>
+   <div style="font-size:15px; line-height:1.5; text-align:center !important;">
+    <div style="margin:0; padding:0;">何か特別なことがなくても、一緒に過ごす時間は楽しい。</div>
+    <div style="margin:0; padding:0;">それぞれの好きなことを楽しんだり、仲間とくつろいだり。</div>
+    <div style="margin:12px 0 0; padding:0;">マイファミリーの何気ない日常を、ちょっと覗いてみよう。</div>
+</div>
   </div>
 </div>
 
@@ -932,8 +992,7 @@ margin:0 auto 22px;">
        <p>「古い書物や資料を読み解き、知識を深める。じっくり考え、答えを探すなら私の出番だ。」
 </p>
        <p><strong>ルード</strong></p>
-       <p>「実際にその場所へ足を運び、自分の目で確かめる。足跡や自然の変化から手がかりを探すなら
-俺に任せろ!」</p>
+       <p>「実際にその場所へ足を運び、自分の目で確かめる。足跡や自然の変化から手がかりを探す<span style="white-space:nowrap;">なら俺に任せろ!</span>」</p>
     `;
 
 } else if (day === 13) {
@@ -950,10 +1009,6 @@ margin:0 auto 22px;">
   </p>
 
   <div style="text-align:center !important; color:#777b9d;">
-    <h3 style="font-size:21px; margin:0 0 12px; text-align:center !important;">
-      ここからは、マイファミリーのドタバタ劇！
-    </h3>
-
     <p style="color:#9992b5; font-size:13px; margin:0 0 16px !important; text-align:center !important;">
       ─── 笑いあり、ハプニングありの毎日 ───
     </p>
@@ -1243,6 +1298,808 @@ margin:20px 0 0; text-align:left;">
     </p>
      `;
 
+} else if (day === 21) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:3px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY ✧
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── お買い物に出かけよう！ ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    みんなでクリスマス用の買い物に出かけることに。<br>
+    お留守番のちゃちゃ丸と、ちょっとしたハプニング。<br>
+    さて、どんな一日になるのかな？
+   </div>
+  </div>
+
+  <img src="./images/day21_main.png"
+       alt="みんなでクリスマスのお買い物"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <p style="font-size:15px; line-height:1.8; margin:0 0 14px;">
+   <strong>ルピ</strong><br>
+   「ちゃちゃ丸、ごめんね。人もたくさんいるし、連れて行けないのよ」<br>
+   「お土産買って帰ってくるから、待っててね」
+  </p>
+
+  <p style="font-size:15px; line-height:1.8; margin:0 0 22px;">
+   <strong>ちゃちゃ丸</strong><br>
+   「にゃーーー！」
+  </p>
+
+  <img src="./images/day21_comic.png"
+       alt="お買い物の日の4コマ漫画"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <p style="font-size:15px; line-height:1.8; margin:20px 0 0;">
+   <strong>ルピ</strong><br>
+   「よかった。テオが一緒なら安心だね」
+  </p>
+ `;
+
+} else if (day === 22) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <img src="./images/day22_main.png"
+       alt="みんなでクリスマスのお買い物を楽しむ様子"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <p style="font-size:15px; line-height:1.8; margin:0 0 16px;">
+   <strong>ルシア</strong><br>
+   「さて、次はあっちの店だな。はぐれないようにな。特にちびルシア！」
+  </p>
+
+  <p style="font-size:15px; line-height:1.8; margin:0 0 22px;">
+   <strong>ちびルシア</strong><br>
+   「はーい！」
+  </p>
+
+  <img src="./images/day22_comic.png"
+       alt="お買い物中のハプニングを描いた4コマ漫画"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <p style="font-size:15px; line-height:1.8; margin:20px 0 0;">
+   <strong>ルピ</strong><br>
+   「無事に見つかってよかったね。今度は一緒に手を繋いで歩こうね♪」
+  </p>
+ `;
+
+} else if (day === 23) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:3px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY Special ✧
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── みんなで迎えるクリスマス ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    今年のクリスマスは<br>
+    マイファミリーにとっても特別な一日を迎える準備を始めます。<br>
+    笑顔もハプニングもいっぱいの、クリスマスの物語をお届けします。
+   </div>
+  </div>
+
+  <img src="./images/day23_main.png"
+       alt="みんなでクリスマスの準備をする様子"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+ <p style="margin:0 0 12px; text-align:center !important;">
+  <strong>クリスマスに向けて、みんなでツリーの飾りつけ！</strong><br>
+  ちびルシアも張り切ってお手伝い。<br>
+  ちゃちゃ丸もキラキラした飾りが気になるようです。
+ </p>
+
+ <p style="margin:0; text-align:center !important;">
+  ところが、楽しい飾りつけは思わぬハプニングに……？
+ </p>
+</div>
+
+  <img src="./images/day23_comic.png"
+       alt="クリスマスツリーの飾りつけを描いた6コマ漫画"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <p style="font-size:15px; line-height:1.8; color:#777b9d; margin:20px 0 0;">
+   <strong>ルピ</strong><br>
+   「綺麗に飾れたね♪」
+  </p>
+ `;
+
+} else if (day === 24) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:3px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY Special ✧
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── ふたりの甘いクリスマス ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    今日は、ちびルシア、ちゃちゃ丸、テオへのクリスマスプレゼントを買いに、<br>
+    ルシアとふたりでお出かけ。<br><br>
+    クリスマスのイルミネーションに包まれた街で、<br>
+    プレゼント交換も楽しみました。
+   </div>
+  </div>
+
+  <img src="./images/day24_main1.png"
+       alt="ルピとルシアのクリスマスプレゼント交換"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.8; color:#777b9d; margin:0 0 22px;">
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「ねえ、手袋がお揃いって、なんだかうれしいね♪」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルシア</strong><br>
+    「そうだな。これを着けるたびに、今日のことを思い出せそうだ」
+   </p>
+
+   <p style="margin:0;">
+    <strong>ルピ</strong><br>
+    「ふふっ。大切に使おうね！」
+   </p>
+  </div>
+
+  <img src="./images/day24_main2.png"
+       alt="クリスマスを一緒に過ごすルピとルシア"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.8; color:#777b9d; margin:0 0 22px;">
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「今年のクリスマス、ルシアと一緒に過ごせてうれしいな」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルシア</strong><br>
+    「来年も、その先も……ずっと一緒にいよう」
+   </p>
+
+   <p style="margin:0;">
+    <strong>ルピ</strong><br>
+    「うん。約束ね♪」
+   </p>
+  </div>
+
+  <img src="./images/day24_comic.png"
+       alt="ルピとルシアのクリスマスを描いた6コマ漫画"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+ `;
+
+} else if (day === 25) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:3px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY Special ✧
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── クリスマスパーティー ───
+   </p>
+
+   <div style="font-size:15px; line-height:1.9; color:#777b9d; text-align:center; margin:0 0 20px;">
+    待ちに待ったクリスマス🎄！<br><br>
+    今日はみんなでテーブルを囲んで、<br>
+    にぎやかなクリスマスパーティーです♪<br><br>
+    おいしいごちそうに、クリスマスケーキ。<br>
+    笑顔いっぱいの楽しい時間が始まります。
+   </div>
+  </div>
+
+  <img src="./images/day25_main.png"
+       alt="みんなで楽しむクリスマスパーティー"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; text-align:center !important; margin:0 0 20px;">
+
+   <p style="font-weight:bold; font-size:17px; color:#777b9d; text-align:center !important; margin:0 0 12px;">
+ 待ちに待ったプレゼントの時間！
+</p>
+
+<p style="margin:0 0 12px; text-align:center !important;">
+ みんなが楽しみにしていたクリスマスプレゼント。<br>
+ それぞれのプレゼントを開けると、そこには素敵な贈り物がいっぱい！
+</p>
+
+<p style="margin:0 0 12px; text-align:center !important;">
+ 喜ぶみんなの笑顔に、ルピとルシアも思わずにっこり。
+</p>
+
+<p style="margin:0; text-align:center !important;">
+ さて、サンタさんの正体は……？バレてる？
+</p>
+  </div>
+
+  <img src="./images/day25_comic.png"
+       alt="みんなのクリスマスを描いた6コマ漫画"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+ `;
+
+} else if (day === 26) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:2px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY ✧　Episode_お茶会編
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── いつもと違う姿で ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    今日は、いつもとは少し違う姿で集まったマイファミリーのお茶会。<br><br>
+    ノワール、ルード、ちゃちゃ丸、テオも、<br>
+    今日はみんな人間の姿で参加しています。<br><br>
+    以前noteでも紹介した、<br>
+    ちょっと不思議で楽しいひととき。<br>
+    こんな姿で過ごした日もあったんですよ♪
+   </div>
+  </div>
+
+  <img src="./images/day26_main.png"
+       alt="人間の姿で集まったマイファミリーのお茶会"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+
+   <p style="margin:0 0 14px;">
+    <strong>ルード</strong><br>
+    「人間の姿で過ごすのも、なかなかいいものだな」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ちゃちゃ丸</strong><br>
+    「でも、今日一日だけなんて寂しいにゃ」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ノワール</strong><br>
+    「だからこそ、今を思いっきり楽しもうではないか」
+   </p>
+
+   <p style="margin:0;">
+    <strong>テオ</strong><br>
+    「そうね。せっかくのお茶会だもの！」
+   </p>
+  </div>
+ `;
+
+} else if (day === 27) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:2px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY ✧　Episode_フィギア編
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── もしもフィギュアになったら？ ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    今日は、ちょっと不思議で楽しいお話。<br><br>
+    なんと、ルピやマイファミリーのみんながフィギュアになっちゃいました！<br><br>
+    いつもの自分たちが、小さなフィギュアになって目の前に。<br>
+    自分そっくりの姿を見て、みんなはどんな反応をするのでしょう？
+   </div>
+  </div>
+
+  <img src="./images/day27_main.png"
+       alt="フィギュアになったマイファミリー"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「わぁ！みんな、フィギュアになっちゃった！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ちびルシア</strong><br>
+    「ぼくのフィギュア、かっこいいー！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ちゃちゃ丸</strong><br>
+    「僕もいるにゃ！かわいいにゃ〜♪」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルシア</strong><br>
+    「……自分の姿をこうして見るのは、なんだか不思議だな」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ノワール</strong><br>
+    「ふむ。なかなか精巧にできているじゃないか」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルード</strong><br>
+    「おっ！これ、俺じゃん！なかなかいい感じだな！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>テオ</strong><br>
+    「みんな、小さくなっても素敵ですね。私も嬉しいです！」
+   </p>
+
+   <p style="margin:0 0 22px;">
+    <strong>ルピ</strong><br>
+    「ふふっ。みんな、それぞれ自分のフィギュアが気に入ったみたいだね！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    ところが、こんな会話も……
+   </p>
+
+   <img src="./images/day27_comic.png" alt="フィギュアをめぐるマイファミリーの会話を描いた漫画"
+        style="display:block; width:100%; max-width:560px !important; max-height:none !important;
+        height:auto; object-fit:contain; border-radius:12px; margin:0 auto 22px;">
+  </div>
+ `;
+
+} else if (day === 28) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:2px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY ✧　Episode_大掃除編
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── みんなで大掃除！ ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    今年も残すところあとわずか。<br><br>
+    そろそろお部屋もきれいにして、新しい年を迎える準備をしないとね。<br><br>
+    そういえば、以前みんなにお掃除を任せたときは、<br>
+    ちっとも掃除にならなかったような……。<br><br>
+    でも、今日は大掃除！<br><br>
+    みんなで協力すれば、きっと大丈夫……だよね？
+   </div>
+  </div>
+
+  <img src="./images/day28_main.png"
+       alt="マイファミリーみんなで大掃除"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「さぁ。今日は大掃除するよー。きれいなお部屋にして来年を迎えようね！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ちびルシア</strong><br>
+    「おー！！まかせてー！お部屋キレイキレイ！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「ふふっ。頼もしいね！じゃあ、さっそく始めよう！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルシア</strong><br>
+    「……今度こそ、ちゃんと掃除が終わるといいんだけど」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「えっ？ ルシア、何か言った？」
+   </p>
+
+   <p style="margin:0 0 22px;">
+    <strong>ルシア</strong><br>
+    「いや、何でもない」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    （しばらくして……）
+   </p>
+
+   <img src="./images/day28_comic.png" alt="マイファミリーの大掃除を描いた漫画"
+        style="display:block; width:100%; max-width:560px !important; max-height:none !important;
+        height:auto; object-fit:contain; border-radius:12px; margin:0 auto 22px;">
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「……あれ？ なんだか、さっきより散らかってない？」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ちびルシア</strong><br>
+    「えへへ……お掃除って楽しいね！」
+   </p>
+
+   <p style="margin:0 0 22px;">
+    <strong>ルシア</strong><br>
+    「終わるのかこれ？……」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    ちゃちゃ丸は少し離れたところから見守り、テオもみんなの様子を気にかけています。
+   </p>
+
+   <p style="margin:0 0 14px;">
+    ちなみに、ノワールやルードは、ルシアが変身している間に、それぞれの姿でしっかり掃除を終わらせていた……はず？（たぶん）
+   </p>
+
+   <p style="margin:0;">
+    こうして、なんとか大掃除は終了。
+   </p>
+  </div>
+ `;
+
+} else if (day === 29) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:2px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY ✧　Episode_新しい家族編
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── 新しい家族？小さな女の子 ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    今日は、マイファミリーに新しい家族がやってきました。<br><br>
+    見た目はルシアにそっくり。でも、どこか雰囲気が違う小さな女の子。<br><br>
+    どうやら、ちびルシアの妹らしいのですが……？<br><br>
+    いったい、どんな子なのでしょう？
+   </div>
+  </div>
+
+  <img src="./images/day29_main.png"
+       alt="マイファミリーにやってきた小さな女の子"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「こんにちは。お名前を聞いてもいい？」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルナ</strong><br>
+    「……えっと、それは……」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ちびルシア</strong><br>
+    「妹ちゃん、恥ずかしがってるの？」
+   </p>
+
+   <p style="margin:0;">
+    <strong>ルナ</strong><br>
+    「ち、違うもん！」
+   </p>
+  </div>
+
+  <img src="./images/day29_comic.png"
+       alt="ルナとマイファミリーの出会いを描いた5コマ漫画"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+ `;
+
+} else if (day === 30) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+
+ extra.innerHTML = `
+  <div style="margin-bottom:20px;">
+
+   <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:2px; font-weight:bold; margin:0 0 10px;">
+    ✧ MY FAMILY ✧　Episode_それぞれの道編
+   </p>
+
+   <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 16px;">
+    ─── ノワール・ルードそれぞれの道へ ───
+   </p>
+
+   <div style="text-align:center !important; color:#777b9d; font-size:15px; line-height:1.8;">
+    これまでルシアの変身した姿として登場していたノワールとルード。<br><br>
+    実は二人は、もともと独立した存在でした。<br><br>
+    みんなと過ごす時間の中で、二人の本来の魔力が少しずつ戻り、<br>
+    本来の姿を取り戻す準備が整っていたのです。<br><br>
+    そして今日、ついに二人はルシアの変身姿ではなく、<br>
+    それぞれの姿で存在できるようになりました。<br><br>
+    これからは、自分たちの居場所である山へ戻り、<br>
+    それぞれの役割を果たすことになります。
+   </div>
+  </div>
+
+  <img src="./images/day30_main.png"
+       alt="それぞれの姿を取り戻したノワールとルード"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; text-align:center !important; margin:0 0 20px;">
+
+ <p style="font-weight:bold; font-size:17px; color:#777b9d; text-align:center !important; margin:0 0 16px;">
+  旅立ち
+ </p>
+
+ <p style="margin:0 0 14px; text-align:center !important;">
+  二人が自分たちの居場所へ戻る日がやってきました。<br>
+  これまで一緒に過ごした時間を思い返すと、少し寂しい気持ちもあります。
+ </p>
+
+ <p style="margin:0; text-align:center !important;">
+  でも、二人が自分らしく歩き出せることは、とても嬉しいこと。<br>
+  これからも、マイファミリーの大切な仲間であることに変わりはありません。
+ </p>
+</div>
+
+  <img src="./images/day30_comic.png"
+       alt="ノワールとルードとの別れを描いた4コマ漫画"
+       style="display:block; width:100%; max-width:560px !important;
+       max-height:none !important; height:auto; object-fit:contain;
+       border-radius:12px; margin:0 auto 22px;">
+
+  <div style="font-size:15px; line-height:1.9; color:#777b9d; margin:0 0 20px;">
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「また会えるよね？」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ノワール</strong><br>
+    「またここに遊びに来ればいい。いつでも待っている」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルード</strong><br>
+    「ここで呼んでくれたら、いつだって駆けつけるよ！」
+   </p>
+
+   <p style="margin:0 0 14px;">
+    <strong>ルピ</strong><br>
+    「約束だよ！」
+   </p>
+
+   <p style="margin:0;">
+    <strong>ノワール・ルード</strong><br>
+    「もちろんだ！」
+   </p>
+  </div>
+ `;
+
+} else if (day === 31) {
+ image.style.display = "none";
+ image.src = "";
+ title.textContent = "";
+ catchphrase.textContent = "";
+ text.textContent = "";
+    
+extra.innerHTML = `
+ <div style="margin-bottom:20px;">
+
+  <p style="text-align:left !important; color:#9992b5; font-size:13px; letter-spacing:2px; font-weight:bold; margin:0 0 10px;">
+   ✧ MY FAMILY ✧　Episode_これから
+  </p>
+
+  <p style="text-align:center !important; color:#777b9d; font-size:21px; font-weight:bold; margin:0 0 20px;">
+   ─── ありがとう、そして新しい年へ ───
+  </p>
+
+  <div style="font-size:15px; line-height:1.6; color:#777b9d; text-align:center !important; margin:0 0 20px;">
+
+   <p style="margin:0 0 14px; text-align:center !important;">
+    <strong style="font-size:17px;">ルピ</strong><br>
+    「今年はみんなとたくさん笑って、楽しい時間を過ごせたね。<br>
+    出会いも別れもあったけど、来年もみんなで素敵な思い出を作ろうね！<br>
+    いつも一緒にいてくれてありがとう。」
+   </p>
+
+   <p style="margin:0; text-align:center !important;">
+    <strong style="font-size:17px;">ルシア</strong><br>
+    「みんなと過ごした時間は、どれも大切な思い出だ。<br>
+    特にルピは俺を生み出してくれた。<br>
+    来年も変わらず、みんなを見守っていきたい。そして……ルピのそばにも。」
+   </p>
+  </div>
+ </div>
+
+ <img src="./images/day31_main.png"
+      alt="マイファミリーみんなで迎える新しい年"
+      style="display:block; width:100%; max-width:560px !important;
+      max-height:none !important; height:auto; object-fit:contain;
+      border-radius:12px; margin:0 auto 22px;">
+
+ <div style="font-size:15px; line-height:1.6; color:#777b9d; text-align:center !important; margin:0 0 22px;">
+
+  <p style="font-weight:bold; font-size:17px; color:#777b9d; text-align:center !important; margin:0 0 10px;">
+   ありがとう
+  </p>
+
+  <p style="margin:0 0 8px; text-align:center !important;">
+   みんなで過ごした、かけがえのない時間。
+  </p>
+
+  <p style="margin:0; text-align:center !important;">
+   たくさんの思い出を胸に、また明日から新しい一年が始まります。
+  </p>
+ </div>
+
+ <img src="./images/day31_comic.png"
+      alt="マイファミリーの一年を締めくくる4コマ漫画"
+      style="display:block; width:100%; max-width:560px !important;
+      max-height:none !important; height:auto; object-fit:contain;
+      border-radius:12px; margin:0 auto 22px;">
+
+ <div style="font-size:15px; line-height:1.6; color:#777b9d; text-align:left !important; margin:0 0 26px;">
+
+ <p style="margin:0; text-align:left !important;">
+  <strong style="font-size:17px;">ルシア</strong><br>
+  「……来年も、騒がしい一年になりそうだな」
+ </p>
+</div>
+
+ <!-- Epilogue 特別メッセージ枠 -->
+
+ <div style="border:1px solid #c9a66b; border-radius:18px; padding:22px 16px; margin:0 auto 10px; background:rgba(255,255,255,0.65); text-align:center !important; color:#555; font-size:15px; line-height:1.6;">
+
+  <div style="text-align:center !important; margin:0 0 16px;">
+
+   <p style="font-size:15px; font-weight:bold; font-style:italic; color:#bd9655; margin:0 0 4px; text-align:center !important;">
+    Epilogue
+   </p>
+
+   <p style="font-size:15px; color:#888; margin:0 0 6px; text-align:center !important;">
+    ── これからも続く物語 ──
+   </p>
+
+   <p style="font-size:15px; color:#bd9655; margin:0; text-align:center !important;">
+    ✧ ❄ ✧
+   </p>
+  </div>
+
+  <div style="border-top:1px solid #c9a66b; margin:0 0 16px;"></div>
+
+  <p style="text-align:center !important; font-size:15px; font-weight:bold; color:#555; margin:0 0 10px;">
+   ルピから、みんなへ
+  </p>
+
+  <p style="text-align:center !important; font-size:15px; line-height:1.6; color:#555; margin:0 0 16px;">
+   「今日までアドベントカレンダーを見てくれてありがとう！<br>
+   マイファミリーの物語は、これからも続いていくよ。<br>
+   来年からは、ぜひnoteでも会いに来てね！」
+  </p>
+
+  <div style="border-top:1px solid #c9a66b; margin:0 0 16px;"></div>
+
+  <div style="text-align:center !important;">
+
+   <a href="https://note.com/ample_takin1860"
+      target="_blank"
+      rel="noopener noreferrer"
+      style="display:inline-block; background:#eee3ff; color:#8952c7;
+      text-decoration:none; font-size:15px; font-weight:bold;
+      padding:8px 16px; border-radius:20px;">
+    ルピのnoteはこちら
+   </a>
+
+   <p style="font-size:15px; font-weight:bold; color:#999; margin:8px 0 0; text-align:center !important;">
+ これからもnoteで会いましょう♪
+</p>
+
+  </div>
+ </div>
+`;
+
 } else {
           image.style.display = "none";
 
@@ -1258,6 +2115,195 @@ margin:20px 0 0; text-align:left;">
             day === 31
                 ? "みんな、今年も一緒に過ごしてくれてありがとう!また来年もよろしくね。"
                 : `これは${day}日目の扉。これからどんな物語が待っているかな?`;
+     }
+
+     /* 9日以降：PDFレイアウトに合わせてMY FAMILY / Episode表記を統一 */
+      const episodeLabels = {
+          9: "いつもの場所で",
+          10: "お昼寝",
+          11: "お茶会",
+          12: "変身",
+          13: "僕、すごいの！",
+          14: "静かに過ごしたいのに。",
+          15: "気づけば大冒険！",
+          16: "ちゃちゃ丸の特等席",
+          17: "冬のピクニック",
+          18: "冬のおうち時間",
+          19: "温泉旅行",
+          20: "ゲレンデ",
+          21: "ちゃちゃ丸、ダダこねる",
+          22: "迷子",
+          23: "クリスマス準備",
+          24: "デート",
+          25: "クリスマスパーティー",
+          26: "お茶会編",
+          27: "フィギュア編",
+          28: "大掃除編",
+          29: "新しい家族編",
+          30: "それぞれの道編",
+          31: "これから"
+      };
+
+      if (day >= 9 && day <= 31) {
+          const existingFamilyLabel = Array.from(extra.querySelectorAll("p"))
+              .find((paragraph) => paragraph.textContent.includes("MY FAMILY"));
+          const familyLabel = document.createElement("p");
+          familyLabel.textContent = `✧ MY FAMILY${day >= 23 && day <= 25 ? " Special" : ""} ✧  Episode_${episodeLabels[day]}`;
+          familyLabel.className = "family-episode-label";
+          familyLabel.style.cssText = "text-align:left; color:#B77F9F; font-size:18px; letter-spacing:1px; font-weight:bold; margin:0 0 14px; line-height:1.5;";
+          if (existingFamilyLabel) {
+              existingFamilyLabel.replaceWith(familyLabel);
+          } else {
+              extra.insertBefore(familyLabel, extra.firstChild);
+          }
+      }
+
+     /* 9〜12日：名前を独立行にし、直下にセリフを配置 */
+     if (day >= 9 && day <= 12) {
+         const speakerNames = ["ルピ", "ルシア", "ちびルシア", "ちゃちゃ丸", "ノワール", "ルード", "テオ"];
+         const paragraphs = Array.from(extra.querySelectorAll("p"));
+
+         for (let i = 0; i < paragraphs.length - 1; i++) {
+             const nameP = paragraphs[i];
+             const nextP = paragraphs[i + 1];
+             if (!nameP.isConnected || !nextP.isConnected) continue;
+
+             const speaker = nameP.textContent.trim();
+             if (!speakerNames.includes(speaker)) continue;
+             if (nextP.tagName !== "P") continue;
+             if (!/^[「『]/.test(nextP.textContent.trim())) continue;
+
+             // 既に整形済みの組は二重に囲まない
+             if (nameP.parentElement?.classList.contains("day9-12-dialogue")) continue;
+
+             const pair = document.createElement("div");
+             pair.className = "day9-12-dialogue";
+             pair.style.cssText = "display:block !important; width:100%; margin:0 0 12px; padding:0; text-align:left;";
+
+             nameP.style.cssText += ";display:block !important; width:100%; margin:0 !important; padding:0 !important; font-weight:bold !important; line-height:1.35 !important; text-align:left !important;";
+             nextP.style.cssText += ";display:block !important; width:100%; margin:0 !important; padding:0 !important; font-weight:normal !important; line-height:1.55 !important; text-align:left !important;";
+             nameP.querySelectorAll("strong,b").forEach(el => el.style.setProperty("font-weight", "bold", "important"));
+             nextP.querySelectorAll("strong,b").forEach(el => el.style.setProperty("font-weight", "normal", "important"));
+
+             nameP.before(pair);
+             pair.append(nameP, nextP);
+             i++;
+         }
+     }
+
+     /* 9日以降：会話・紹介文の最終レイアウト調整 */
+     if (day >= 13 && day <= 31) {
+         const speakerNames = ["ルピ", "ルシア", "ちびルシア", "ちゃちゃ丸", "ノワール", "ルード", "テオ"];
+         const paragraphs = Array.from(extra.querySelectorAll("p"));
+
+         // 名前だけの段落と直後のセリフ段落をひとつにまとめる
+         for (let i = 0; i < paragraphs.length; i++) {
+             const nameP = paragraphs[i];
+             const name = nameP.textContent.trim();
+             if (!speakerNames.includes(name) || nameP.querySelector("br")) continue;
+             const next = nameP.nextElementSibling;
+             if (!next || next.tagName !== "P") continue;
+             const nextText = next.textContent.trim();
+             if (!/^[「『]/.test(nextText)) continue;
+
+             const speaker = document.createElement("strong");
+             speaker.textContent = name;
+             nameP.textContent = "";
+             nameP.append(speaker, document.createElement("br"));
+             // セリフのHTML装飾はそのまま移す
+             while (next.firstChild) nameP.append(next.firstChild);
+             next.remove();
+             nameP.style.fontWeight = "normal";
+             nameP.style.lineHeight = "1.55";
+             nameP.style.margin = "0 0 10px";
+             paragraphs.splice(i + 1, 1);
+         }
+
+         // すでに「名前＋改行＋セリフ」になっている会話も、セリフだけ通常の太さに
+         extra.querySelectorAll("p").forEach((p) => {
+             const firstLine = (p.innerText || p.textContent).split(/\n|<br\s*\/?\s*>/i)[0].trim();
+             if (!speakerNames.includes(firstLine) || !p.querySelector("br")) return;
+             p.style.fontWeight = "normal";
+             p.style.lineHeight = "1.55";
+             p.style.marginBottom = "10px";
+             let firstStrong = p.querySelector("strong");
+             if (!firstStrong) {
+                 const firstNode = p.firstChild;
+                 if (firstNode && firstNode.nodeType === Node.TEXT_NODE && firstNode.textContent.trim() === firstLine) {
+                     firstStrong = document.createElement("strong");
+                     firstStrong.textContent = firstLine;
+                     firstNode.replaceWith(firstStrong);
+                 }
+             }
+             if (firstStrong) firstStrong.style.fontWeight = "bold";
+         });
+
+         // 9日：冒頭2行のあとに段落の間隔を追加
+         if (day === 9) {
+             const intro = Array.from(extra.querySelectorAll("div")).find(el => el.textContent.includes("いつもの場所で、いつもの仲間と。") && el.children.length >= 4);
+             if (intro && intro.children[1]) intro.children[1].style.marginBottom = "12px";
+         }
+
+         // 17日：紹介文の2行目のあとに段落間隔を追加し、画像上の小見出しを削除
+         if (day === 17) {
+             const intro = extra.querySelector(".day17-intro");
+             if (intro) {
+                 const introLines = intro.querySelectorAll("div[style*='font-size:15px'] p");
+                 if (introLines[1]) introLines[1].style.marginBottom = "12px";
+             }
+             Array.from(extra.querySelectorAll("p")).forEach(p => {
+                 if (p.textContent.trim() === "雪景色の公園で冬のピクニック") p.remove();
+             });
+         }
+
+         // 16・18・19・20日：指定された見出し＋説明文を中央揃え
+         if ([16, 18, 19, 20].includes(day)) {
+             const intro = day === 16 ? extra.querySelector("div[style*='font-size:15px']")?.parentElement : extra.firstElementChild;
+             if (intro) {
+                 intro.style.textAlign = "center";
+                 const heading = intro.querySelector("p");
+                 if (heading) {
+                     heading.style.textAlign = "center";
+                     heading.style.fontWeight = "bold";
+                 }
+                 intro.querySelectorAll("p").forEach(p => p.style.textAlign = "center");
+             }
+         }
+
+         // 28日：締めの説明3段落を中央揃え、結びの前に段落間隔
+         if (day === 28) {
+             const endingTexts = [
+                 "ちゃちゃ丸は少し離れたところから見守り、テオもみんなの様子を気にかけています。",
+                 "ちなみに、ノワールやルードは、ルシアが変身している間に、それぞれの姿でしっかり掃除を終わらせていた……はず？（たぶん）",
+                 "こうして、なんとか大掃除は終了。"
+             ];
+             const ending = endingTexts.map(t => Array.from(extra.querySelectorAll("p")).find(p => p.textContent.trim() === t));
+             ending.forEach(p => { if (p) p.style.textAlign = "center"; });
+             if (ending[1]) ending[1].style.marginBottom = "20px";
+         }
+     }
+
+     /* 9日以降：冒頭タイトルの飾り線をスマホだけで隠せるように分離 */
+     if (day >= 9) {
+         extra.querySelectorAll("p, h3").forEach((heading) => {
+             const original = heading.textContent.trim();
+             const match = original.match(/^(───\s*)(.+?)(\s*───)$/);
+             if (!match) return;
+
+             heading.textContent = "";
+             const leftDecoration = document.createElement("span");
+             leftDecoration.className = "calendar-title-decoration";
+             leftDecoration.textContent = match[1];
+
+             const titleText = document.createTextNode(match[2]);
+
+             const rightDecoration = document.createElement("span");
+             rightDecoration.className = "calendar-title-decoration";
+             rightDecoration.textContent = match[3];
+
+             heading.append(leftDecoration, titleText, rightDecoration);
+             heading.classList.add("calendar-intro-title");
+         });
      }
 
      document.getElementById("modal").classList.add("show");
